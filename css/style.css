@@ -179,6 +179,16 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2
 .panel__list li { display: flex; gap: 10px; color: rgba(255,255,255,.88); }
 .panel__list li::before { content: "✦"; color: var(--gold); }
 
+/* Intro video */
+.intro-video { background: var(--paper); padding-bottom: 90px; }
+.intro-video + .gallery { padding-top: 90px; }
+.player { position: relative; max-width: 980px; margin: 0 auto; border-radius: 28px; overflow: hidden; box-shadow: var(--shadow); border: 6px solid #fff; background: var(--ink); }
+.player video { display: block; width: 100%; aspect-ratio: 16/9; background: var(--ink); }
+.player__play { position: absolute; left: 50%; top: 50%; width: 96px; height: 96px; margin: -48px 0 0 -48px; border-radius: 50%; background: var(--gold); color: var(--ink); font-size: 2.4rem; display: grid; place-items: center; animation: ping 2s infinite; transition: transform .35s var(--ease), opacity .3s; }
+.player__play svg { fill: currentColor; stroke: none; margin-left: 6px; }
+.player__play:hover { transform: scale(1.1); }
+.player.playing .player__play { opacity: 0; pointer-events: none; }
+
 /* Gallery */
 .filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 36px; }
 .filters button { padding: 10px 20px; border-radius: 999px; font-weight: 600; color: var(--muted); background: var(--paper); transition: all .3s; }

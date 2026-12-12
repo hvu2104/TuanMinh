@@ -236,6 +236,12 @@ masonry.onclick = e => {
 $$('.lightbox__nav').forEach(b => b.onclick = () => lbGo(+b.dataset.dir));
 renderGallery();
 
+/* ---------- Intro video ---------- */
+const player = $('#player'), video = $('video', player);
+$('.player__play', player).onclick = () => video.play();
+video.addEventListener('play', () => player.classList.add('playing'));
+video.addEventListener('pause', () => player.classList.remove('playing'));
+
 /* ---------- Testimonials slider ---------- */
 const track = $('.slider__track'), dots = $('.slider__dots');
 track.innerHTML = QUOTES.map(t => `
